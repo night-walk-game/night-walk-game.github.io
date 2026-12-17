@@ -1,4 +1,4 @@
-import{On as e,Z as t}from"./school-D5YJflTV.js";import{c as n,m as r,n as i,r as a}from"./lap-cuts-BM5CmG4V.js";import{Br as o,Vr as s,c,cr as l,h as u,l as d,tn as f,zr as p}from"./three.core-BRyO0Btx.js";import"./map-Bs3dlMBe.js";var m={height:5},h=.25,g=.4,_=2.5,v=`
+import{Q as e,jn as t}from"./school-6JON1Vel.js";import{h as n,l as r,n as i,r as a}from"./lap-cuts-Dr25nu12.js";import{Br as o,Vr as s,c,cr as l,h as u,l as d,tn as f,zr as p}from"./three.core-BRyO0Btx.js";import"./map-7eTt6wSo.js";var m={height:5},h=.25,g=.4,_=2.5,v=`
 uniform float nwLightLevel;
 uniform vec4 nwCutAt;
 uniform vec4 nwCutFronts;
@@ -32,14 +32,14 @@ float nwCutPaneFront(vec3 at) {
   return nwCutLit(length(at.xz - nwCutAt.xy), nwCutFronts.z, nwCutFronts.w);
 }
 float nwCutPane(vec3 at) {
-  if (fract((at.x * 0.2113 + at.z * 0.1571 + at.y * 0.3131) * 5.17) >= ${n.toFixed(2)}) return 1.0;
+  if (fract((at.x * 0.2113 + at.z * 0.1571 + at.y * 0.3131) * 5.17) >= ${r.toFixed(2)}) return 1.0;
   return nwCutPaneFront(at);
 }
 float nwLampOn(vec3 at) { return nwLightLevel * nwCutLamp(at); }
 float nwPaneOn(vec3 at) { return nwLightLevel * nwCutPane(at); }
 float nwPaneLitOn(vec3 at) { return nwLightLevel * nwCutPaneFront(at); }
 float nwGlassOn() { return nwLightLevel; }
-`;function y(e,t){t?(e.nwCutAt.value.set(t.at[0],t.at[1],t.t,1),e.nwCutFronts.value.set(t.lamps.out,t.lamps.back,t.panes.out,t.panes.back)):e.nwCutAt.value.set(0,0,0,0)}function b(e,t){return e?r(t.x,t.z,Math.hypot(t.x-e.at[0],t.z-e.at[1]),e.lamps,e.t):1}var x=`
+`;function y(e,t){t?(e.nwCutAt.value.set(t.at[0],t.at[1],t.t,1),e.nwCutFronts.value.set(t.lamps.out,t.lamps.back,t.panes.out,t.panes.back)):e.nwCutAt.value.set(0,0,0,0)}function b(e,t){return e?n(t.x,t.z,Math.hypot(t.x-e.at[0],t.z-e.at[1]),e.lamps,e.t):1}var x=`
 ${v}
 uniform vec3 nwFogNear;
 uniform vec3 nwFogMid;
@@ -84,8 +84,8 @@ vec4 nwFogLayers(vec3 world, vec3 eye) {
   float far = exp(-pow(max(d - nwFogStart, 0.0) * nwFogDensity.z, 2.0));
   // nw-5z5.9: a pocket room stands far under the world (src/map/pockets.ts); its mist is measured
   // from the pocket region's floor, as the world's is from y 0, or it would be a solid wall of mist.
-  bool pocket = eye.y < ${e.toFixed(1)};
-  float eyeY = pocket ? eye.y - (${t.floor.toFixed(1)}) : eye.y;
+  bool pocket = eye.y < ${t.toFixed(1)};
+  float eyeY = pocket ? eye.y - (${e.floor.toFixed(1)}) : eye.y;
   // nw-biz: a pocket room is indoors and may be long (lap 2's school corridor is 33 m), so its mist
   // is a share of the yard's; over the few metres of the Z1 room or the stairwell it is the same.
   bool room = all(greaterThan(eye, nwMistMin)) && all(lessThan(eye, nwMistMax));
