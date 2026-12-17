@@ -1,4 +1,4 @@
-import{U as e,bn as t}from"./school-DbtfbLlu.js";import{c as n,m as r,n as i,r as a}from"./lap-cuts-BM5CmG4V.js";import{Br as o,Vr as s,c,cr as l,h as u,l as d,tn as f,zr as p}from"./three.core-BRyO0Btx.js";import"./map-DsOZ8A04.js";var m={height:5},h=.25,g=.4,_=2.5,v=`
+import{On as e,Z as t}from"./school-D5YJflTV.js";import{c as n,m as r,n as i,r as a}from"./lap-cuts-BM5CmG4V.js";import{Br as o,Vr as s,c,cr as l,h as u,l as d,tn as f,zr as p}from"./three.core-BRyO0Btx.js";import"./map-Bs3dlMBe.js";var m={height:5},h=.25,g=.4,_=2.5,v=`
 uniform float nwLightLevel;
 uniform vec4 nwCutAt;
 uniform vec4 nwCutFronts;
@@ -84,14 +84,15 @@ vec4 nwFogLayers(vec3 world, vec3 eye) {
   float far = exp(-pow(max(d - nwFogStart, 0.0) * nwFogDensity.z, 2.0));
   // nw-5z5.9: a pocket room stands far under the world (src/map/pockets.ts); its mist is measured
   // from the pocket region's floor, as the world's is from y 0, or it would be a solid wall of mist.
-  bool pocket = eye.y < ${t.toFixed(1)};
-  float eyeY = pocket ? eye.y - (${e.floor.toFixed(1)}) : eye.y;
+  bool pocket = eye.y < ${e.toFixed(1)};
+  float eyeY = pocket ? eye.y - (${t.floor.toFixed(1)}) : eye.y;
   // nw-biz: a pocket room is indoors and may be long (lap 2's school corridor is 33 m), so its mist
   // is a share of the yard's; over the few metres of the Z1 room or the stairwell it is the same.
   bool room = all(greaterThan(eye, nwMistMin)) && all(lessThan(eye, nwMistMax));
-  float mistShare = pocket ? ${h.toFixed(2)} : room ? nwMistShare : 1.0;
+  // nw-jiue: a room's own share comes first, a pocket room's too (the Гастроном keeps less).
+  float mistShare = room ? nwMistShare : pocket ? ${h.toFixed(2)} : 1.0;
   float mid = exp(-nwFogDensity.y * mistShare * exp(-eyeY / nwFogHeight) * d * column);
-  float near = exp(-d * nwFogDensity.x * (pocket ? ${g.toFixed(2)} : room ? nwMistShare : 1.0));
+  float near = exp(-d * nwFogDensity.x * (room ? nwMistShare : pocket ? ${g.toFixed(2)} : 1.0));
   vec3 light = nwFogFar * (1.0 - far);
   light = light * mid + nwFogMid * (1.0 - mid);
   light = light * near + nwFogNear * (1.0 - near);
