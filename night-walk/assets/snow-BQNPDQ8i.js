@@ -1,4 +1,4 @@
-import{Q as e,jn as t}from"./school-B0nFwiUD.js";import{h as n,l as r,n as i,r as a}from"./lap-cuts-Dr25nu12.js";import{Br as o,Vr as s,c,cr as l,h as u,l as d,tn as f,zr as p}from"./three.core-BRyO0Btx.js";import"./map-Dd8fsu93.js";var m={height:5},h=.25,g=.4,_=2.5,v=`
+import{Ln as e,Q as t}from"./school-D-ZUV9iJ.js";import{h as n,l as r,n as i,r as a}from"./lap-cuts-Dr25nu12.js";import{Br as o,Vr as s,c,cr as l,h as u,l as d,tn as f,zr as p}from"./three.core-BRyO0Btx.js";import"./map-C2DTqf5y.js";var m={height:5},h=.25,g=.4,_=2.5,v=`
 uniform float nwLightLevel;
 uniform vec4 nwCutAt;
 uniform vec4 nwCutFronts;
@@ -39,7 +39,13 @@ float nwLampOn(vec3 at) { return nwLightLevel * nwCutLamp(at); }
 float nwPaneOn(vec3 at) { return nwLightLevel * nwCutPane(at); }
 float nwPaneLitOn(vec3 at) { return nwLightLevel * nwCutPaneFront(at); }
 float nwGlassOn() { return nwLightLevel; }
-`;function y(e,t){t?(e.nwCutAt.value.set(t.at[0],t.at[1],t.t,1),e.nwCutFronts.value.set(t.lamps.out,t.lamps.back,t.panes.out,t.panes.back)):e.nwCutAt.value.set(0,0,0,0)}function b(e,t){return e?n(t.x,t.z,Math.hypot(t.x-e.at[0],t.z-e.at[1]),e.lamps,e.t):1}var x=`
+// nw-9u9a.25: a lit window dark from lap \`outLap\` (0 never) on the lap drawn (src/game/lit-windows.ts).
+uniform float nwWindowLap;
+float nwLapLit(float outLap) { return outLap > 0.5 && nwWindowLap > outLap - 0.5 ? 0.0 : 1.0; }
+`,y=(e,t=0)=>e+10*t,b=`
+float nwPaneOut(float packed) { return floor((packed + 0.5) / 10.0); }
+float nwPaneKind(float packed) { return packed - 10.0 * nwPaneOut(packed); }
+`;function x(e,t){t?(e.nwCutAt.value.set(t.at[0],t.at[1],t.t,1),e.nwCutFronts.value.set(t.lamps.out,t.lamps.back,t.panes.out,t.panes.back)):e.nwCutAt.value.set(0,0,0,0)}function S(e,t){return e?n(t.x,t.z,Math.hypot(t.x-e.at[0],t.z-e.at[1]),e.lamps,e.t):1}var C=`
 ${v}
 uniform vec3 nwFogNear;
 uniform vec3 nwFogMid;
@@ -84,8 +90,8 @@ vec4 nwFogLayers(vec3 world, vec3 eye) {
   float far = exp(-pow(max(d - nwFogStart, 0.0) * nwFogDensity.z, 2.0));
   // nw-5z5.9: a pocket room stands far under the world (src/map/pockets.ts); its mist is measured
   // from the pocket region's floor, as the world's is from y 0, or it would be a solid wall of mist.
-  bool pocket = eye.y < ${t.toFixed(1)};
-  float eyeY = pocket ? eye.y - (${e.floor.toFixed(1)}) : eye.y;
+  bool pocket = eye.y < ${e.toFixed(1)};
+  float eyeY = pocket ? eye.y - (${t.floor.toFixed(1)}) : eye.y;
   // nw-biz: a pocket room is indoors and may be long (lap 2's school corridor is 33 m), so its mist
   // is a share of the yard's; over the few metres of the Z1 room or the stairwell it is the same.
   bool room = all(greaterThan(eye, nwMistMin)) && all(lessThan(eye, nwMistMax));
@@ -102,8 +108,8 @@ vec3 nwFog(vec3 color, vec3 world, vec3 eye) {
   vec4 f = nwFogLayers(world, eye);
   return color * f.x + f.yzw + nwLampAir(world, eye);
 }
-`;function S(){return{nwFogNear:{value:new u},nwFogMid:{value:new u},nwFogFar:{value:new u},nwFogDensity:{value:new o},nwFogHeight:{value:m.height},nwFogStart:{value:0},nwStars:{value:0},nwZenith:{value:new u},nwLampAt:{value:new Float32Array(16)},nwLampColour:{value:new Float32Array(12)},nwLampHaze:{value:0},nwMistMin:{value:new o(1e9,1e9,1e9)},nwMistMax:{value:new o(-1e9,-1e9,-1e9)},nwMistShare:{value:1},nwLightLevel:{value:1},nwCutAt:{value:new s},nwCutFronts:{value:new s},nwRoomFill:{value:new p(0,1)}}}var C={count:9e3,box:[44,20,44],lift:6,fall:[.75,.7],wind:[.35,.12],radius:[.007,.012],maxLights:20,maxRooms:36};function w(e){let t=e>>>0;return()=>{t=t+0x6d2b79f5>>>0;let e=t;return e=Math.imul(e^e>>>15,e|1),e^=e+Math.imul(e^e>>>7,e|61),((e^e>>>14)>>>0)/4294967296}}function T(e,t,n){if(t.length>C.maxLights)throw Error(`snow: ${t.length} lamps, the shader takes ${C.maxLights}`);if(n.length>C.maxRooms)throw Error(`snow: ${n.length} indoor rooms, the shader takes ${C.maxRooms}`);let r=w(20261208),i=new Float32Array(C.count*3),a=new Float32Array(C.count*3);for(let e=0;e<C.count*3;e++)i[e]=r(),a[e]=r();let s=new d;s.setAttribute(`position`,new c(i,3)),s.setAttribute(`seed`,new c(a,3));let m=(e,t,n)=>[...e,...Array(t-e.length).fill(n)],h={...e,uTime:{value:0},uBox:{value:new o(...C.box)},uLift:{value:C.lift},uFall:{value:new p(...C.fall)},uWind:{value:new p(...C.wind)},uRadius:{value:new p(...C.radius)},uPixels:{value:693},uSkyLight:{value:new u},uLightAt:{value:m(t.map(e=>new o(...e.at)),C.maxLights,new o)},uLightColor:{value:m(t.map(e=>e.color),C.maxLights,new u(0))},uLightReach:{value:m(t.map(e=>e.reach),C.maxLights,1)},uLights:{value:t.length},uRoomMin:{value:m(n.map(e=>new o(...e.min)),C.maxRooms,new o)},uRoomMax:{value:m(n.map(e=>new o(...e.max)),C.maxRooms,new o)},uRooms:{value:n.length}},g=new l({name:`nw-snow`,uniforms:h,vertexShader:`
-      ${x}
+`;function w(){return{nwFogNear:{value:new u},nwFogMid:{value:new u},nwFogFar:{value:new u},nwFogDensity:{value:new o},nwFogHeight:{value:m.height},nwFogStart:{value:0},nwStars:{value:0},nwZenith:{value:new u},nwLampAt:{value:new Float32Array(16)},nwLampColour:{value:new Float32Array(12)},nwLampHaze:{value:0},nwMistMin:{value:new o(1e9,1e9,1e9)},nwMistMax:{value:new o(-1e9,-1e9,-1e9)},nwMistShare:{value:1},nwLightLevel:{value:1},nwCutAt:{value:new s},nwCutFronts:{value:new s},nwRoomFill:{value:new p(0,1)},nwWindowLap:{value:1}}}var T={count:9e3,box:[44,20,44],lift:6,fall:[.75,.7],wind:[.35,.12],radius:[.007,.012],maxLights:20,maxRooms:36};function E(e){let t=e>>>0;return()=>{t=t+0x6d2b79f5>>>0;let e=t;return e=Math.imul(e^e>>>15,e|1),e^=e+Math.imul(e^e>>>7,e|61),((e^e>>>14)>>>0)/4294967296}}function D(e,t,n){if(t.length>T.maxLights)throw Error(`snow: ${t.length} lamps, the shader takes ${T.maxLights}`);if(n.length>T.maxRooms)throw Error(`snow: ${n.length} indoor rooms, the shader takes ${T.maxRooms}`);let r=E(20261208),i=new Float32Array(T.count*3),a=new Float32Array(T.count*3);for(let e=0;e<T.count*3;e++)i[e]=r(),a[e]=r();let s=new d;s.setAttribute(`position`,new c(i,3)),s.setAttribute(`seed`,new c(a,3));let m=(e,t,n)=>[...e,...Array(t-e.length).fill(n)],h={...e,uTime:{value:0},uBox:{value:new o(...T.box)},uLift:{value:T.lift},uFall:{value:new p(...T.fall)},uWind:{value:new p(...T.wind)},uRadius:{value:new p(...T.radius)},uPixels:{value:693},uSkyLight:{value:new u},uLightAt:{value:m(t.map(e=>new o(...e.at)),T.maxLights,new o)},uLightColor:{value:m(t.map(e=>e.color),T.maxLights,new u(0))},uLightReach:{value:m(t.map(e=>e.reach),T.maxLights,1)},uLights:{value:t.length},uRoomMin:{value:m(n.map(e=>new o(...e.min)),T.maxRooms,new o)},uRoomMax:{value:m(n.map(e=>new o(...e.max)),T.maxRooms,new o)},uRooms:{value:n.length}},g=new l({name:`nw-snow`,uniforms:h,vertexShader:`
+      ${C}
       attribute vec3 seed;
       uniform float uTime;
       uniform vec3 uBox;
@@ -113,12 +119,12 @@ vec3 nwFog(vec3 color, vec3 world, vec3 eye) {
       uniform vec2 uRadius;
       uniform float uPixels;
       uniform vec3 uSkyLight;
-      uniform vec3 uLightAt[${C.maxLights}];
-      uniform vec3 uLightColor[${C.maxLights}];
-      uniform float uLightReach[${C.maxLights}];
+      uniform vec3 uLightAt[${T.maxLights}];
+      uniform vec3 uLightColor[${T.maxLights}];
+      uniform float uLightReach[${T.maxLights}];
       uniform int uLights;
-      uniform vec3 uRoomMin[${C.maxRooms}];
-      uniform vec3 uRoomMax[${C.maxRooms}];
+      uniform vec3 uRoomMin[${T.maxRooms}];
+      uniform vec3 uRoomMax[${T.maxRooms}];
       uniform int uRooms;
       varying vec4 vColor;
       void main() {
@@ -131,7 +137,7 @@ vec3 nwFog(vec3 color, vec3 world, vec3 eye) {
         vec3 world = middle + mod(p - middle + uBox * 0.5, uBox) - uBox * 0.5;
 
         bool inside = false;
-        for (int i = 0; i < ${C.maxRooms}; i++) {
+        for (int i = 0; i < ${T.maxRooms}; i++) {
           if (i >= uRooms) break;
           if (all(greaterThan(world, uRoomMin[i])) && all(lessThan(world, uRoomMax[i]))) inside = true;
         }
@@ -143,7 +149,7 @@ vec3 nwFog(vec3 color, vec3 world, vec3 eye) {
         gl_Position = inside ? vec4(2.0, 2.0, 2.0, 1.0) : projectionMatrix * view;
 
         vec3 light = uSkyLight;
-        for (int i = 0; i < ${C.maxLights}; i++) {
+        for (int i = 0; i < ${T.maxLights}; i++) {
           if (i >= uLights) break;
           vec3 to = world - uLightAt[i];
           light += uLightColor[i] * nwLampOn(uLightAt[i]) / (1.0 + dot(to, to) / (uLightReach[i] * uLightReach[i]));
@@ -163,4 +169,4 @@ vec3 nwFog(vec3 color, vec3 world, vec3 eye) {
         gl_FragColor = vec4(vColor.rgb, vColor.a * smoothstep(1.0, 0.35, r));
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
-      }`,transparent:!0,depthWrite:!1}),_=new f(s,g);return _.name=`snow`,_.frustumCulled=!1,_.renderOrder=3,{points:_,count:C.count,setSkyLight(e){h.uSkyLight.value.setRGB(...e)},setKept(e,t){let r=n[e];if(!r)throw Error(`snow: no box ${e} of ${n.length}`);h.uRoomMin.value[e].set(...t?r.min:[0,0,0]),h.uRoomMax.value[e].set(...t?r.max:[0,0,0])},update(e,t,n){h.uTime.value=t,h.uPixels.value=n/(2*Math.tan(e.fov*Math.PI/360))}}}export{b as a,x as i,T as n,S as o,v as r,y as s,C as t};
+      }`,transparent:!0,depthWrite:!1}),_=new f(s,g);return _.name=`snow`,_.frustumCulled=!1,_.renderOrder=3,{points:_,count:T.count,setSkyLight(e){h.uSkyLight.value.setRGB(...e)},setKept(e,t){let r=n[e];if(!r)throw Error(`snow: no box ${e} of ${n.length}`);h.uRoomMin.value[e].set(...t?r.min:[0,0,0]),h.uRoomMax.value[e].set(...t?r.max:[0,0,0])},update(e,t,n){h.uTime.value=t,h.uPixels.value=n/(2*Math.tan(e.fov*Math.PI/360))}}}export{b as a,y as c,C as i,x as l,D as n,S as o,v as r,w as s,T as t};
