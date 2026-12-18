@@ -1,4 +1,4 @@
-import{Ln as e,Q as t}from"./school-D-ZUV9iJ.js";import{h as n,l as r,n as i,r as a}from"./lap-cuts-Dr25nu12.js";import{Br as o,Vr as s,c,cr as l,h as u,l as d,tn as f,zr as p}from"./three.core-BRyO0Btx.js";import"./map-C2DTqf5y.js";var m={height:5},h=.25,g=.4,_=2.5,v=`
+import{$ as e,Bn as t}from"./school-Covbw2mF.js";import{h as n,l as r,n as i,r as a}from"./lap-cuts-Dr25nu12.js";import{Br as o,Vr as s,c,cr as l,h as u,l as d,tn as f,zr as p}from"./three.core-BRyO0Btx.js";import"./map-CHNtnci-.js";var m={height:5},h=.25,g=.4,_=2.5,v=`
 uniform float nwLightLevel;
 uniform vec4 nwCutAt;
 uniform vec4 nwCutFronts;
@@ -40,6 +40,8 @@ float nwPaneOn(vec3 at) { return nwLightLevel * nwCutPane(at); }
 float nwPaneLitOn(vec3 at) { return nwLightLevel * nwCutPaneFront(at); }
 float nwGlassOn() { return nwLightLevel; }
 // nw-9u9a.25: a lit window dark from lap \`outLap\` (0 never) on the lap drawn (src/game/lit-windows.ts).
+// nw-l4d3: both on the window clock (\`clockKey\`, \`outKey\`): the lap times 10000 plus its seconds,
+// so a window can go part way through a lap. Keys stay whole numbers under 40000, exact in a float.
 uniform float nwWindowLap;
 float nwLapLit(float outLap) { return outLap > 0.5 && nwWindowLap > outLap - 0.5 ? 0.0 : 1.0; }
 `,y=(e,t=0)=>e+10*t,b=`
@@ -90,8 +92,8 @@ vec4 nwFogLayers(vec3 world, vec3 eye) {
   float far = exp(-pow(max(d - nwFogStart, 0.0) * nwFogDensity.z, 2.0));
   // nw-5z5.9: a pocket room stands far under the world (src/map/pockets.ts); its mist is measured
   // from the pocket region's floor, as the world's is from y 0, or it would be a solid wall of mist.
-  bool pocket = eye.y < ${e.toFixed(1)};
-  float eyeY = pocket ? eye.y - (${t.floor.toFixed(1)}) : eye.y;
+  bool pocket = eye.y < ${t.toFixed(1)};
+  float eyeY = pocket ? eye.y - (${e.floor.toFixed(1)}) : eye.y;
   // nw-biz: a pocket room is indoors and may be long (lap 2's school corridor is 33 m), so its mist
   // is a share of the yard's; over the few metres of the Z1 room or the stairwell it is the same.
   bool room = all(greaterThan(eye, nwMistMin)) && all(lessThan(eye, nwMistMax));
@@ -169,4 +171,4 @@ vec3 nwFog(vec3 color, vec3 world, vec3 eye) {
         gl_FragColor = vec4(vColor.rgb, vColor.a * smoothstep(1.0, 0.35, r));
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
-      }`,transparent:!0,depthWrite:!1}),_=new f(s,g);return _.name=`snow`,_.frustumCulled=!1,_.renderOrder=3,{points:_,count:T.count,setSkyLight(e){h.uSkyLight.value.setRGB(...e)},setKept(e,t){let r=n[e];if(!r)throw Error(`snow: no box ${e} of ${n.length}`);h.uRoomMin.value[e].set(...t?r.min:[0,0,0]),h.uRoomMax.value[e].set(...t?r.max:[0,0,0])},update(e,t,n){h.uTime.value=t,h.uPixels.value=n/(2*Math.tan(e.fov*Math.PI/360))}}}export{b as a,y as c,C as i,x as l,D as n,S as o,v as r,w as s,T as t};
+      }`,transparent:!0,depthWrite:!1}),_=new o,v=new f(s,g);return v.name=`snow`,v.frustumCulled=!1,v.renderOrder=3,{points:v,count:T.count,setSkyLight(e){h.uSkyLight.value.setRGB(...e)},setKept(e,t){let r=n[e];if(!r)throw Error(`snow: no box ${e} of ${n.length}`);h.uRoomMin.value[e].set(...t?r.min:[0,0,0]),h.uRoomMax.value[e].set(...t?r.max:[0,0,0])},flakesIn(e,t){let r=h.uTime.value,o=T.box,c=[_.x,_.y+T.lift,_.z],l=(e,t)=>{let n=e-c[t]+o[t]*.5;return c[t]+n-o[t]*Math.floor(n/o[t])-o[t]*.5},u=h.uRoomMin.value.slice(0,n.length).map((e,t)=>[e,h.uRoomMax.value[t]]),d=0,f=0,p=v.visible?Math.min(T.count,s.drawRange.count):0;for(let n=0;n<p;n++){let[s,c,p]=[i[n*3]*o[0],i[n*3+1]*o[1],i[n*3+2]*o[2]],[m,h]=[a[n*3],a[n*3+1]],g=[l(s+r*T.wind[0]+Math.sin(r*.7+h*6.283)*.22,0),l(c-r*(T.fall[0]+T.fall[1]*m),1),l(p+r*T.wind[1]+Math.cos(r*.53+h*9.1)*.22,2)];g.every((n,r)=>n>e[r]&&n<t[r])&&(d++,u.some(([e,t])=>g[0]>e.x&&g[0]<t.x&&g[1]>e.y&&g[1]<t.y&&g[2]>e.z&&g[2]<t.z)||f++)}return{inside:d,drawn:f}},update(e,t,n){_.copy(e.position),h.uTime.value=t,h.uPixels.value=n/(2*Math.tan(e.fov*Math.PI/360))}}}export{b as a,y as c,C as i,x as l,D as n,S as o,v as r,w as s,T as t};
