@@ -1,7 +1,7 @@
 Night Walk: third-party licences
 
-The libraries bundled into this site and the recordings under licences that ask for
-their notice to travel with the copy. The fonts carry their licences beside them under
+The libraries bundled into this site, and any recording under a licence that asks for
+its notice to travel with the copy. The fonts carry their licences beside them under
 fonts/, and the in-game credits (СОСТАВИТЕЛИ / CREDITS) name the rest.
 
 ================================================================================
@@ -264,23 +264,3 @@ Used for the physics (the walker's collisions), as JavaScript and WebAssembly.
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
-
-================================================================================
-Recordings under Creative Commons Attribution 4.0
-https://creativecommons.org/licenses/by/4.0/
-================================================================================
-
-ambience/courtyard-city-night.m4a
-  Freesound 625673 (https://freesound.org/people/klankbeeld/sounds/625673/) "Cold CityNight 1056PM 210209_0248.mp3" by klankbeeld.
-  Credit: klankbeeld (Freesound, freesound.org/people/klankbeeld/: "Cold CityNight 1056PM 210209_0248", CC BY 4.0).
-  Changed for the game: cut to a loop, filtered and levelled (see the credits).
-
-ambience/depot-door-wind.m4a
-  Freesound 754539 (https://freesound.org/people/klankbeeld/sounds/754539/) "large metal door in wind 4430 150329_01" by klankbeeld.
-  Credit: klankbeeld (Freesound, freesound.org/people/klankbeeld/: "large metal door in wind 4430 150329_01", CC BY 4.0).
-  Changed for the game: cut to a loop, filtered and levelled (see the credits).
-
-ambience/z7-after-snowfall.m4a
-  Freesound 792347 (https://freesound.org/people/newlocknew/sounds/792347/) "AMBAir_Spring.Residential Area.Late.After The snowfall.Calmness.Muffled City Noise 1_EM" by newlocknew.
-  Credit: newlocknew (Freesound, freesound.org/people/newlocknew/: "AMBAir_Spring.Residential Area.Late.After The snowfall.Calmness.Muffled City Noise 1_EM", CC BY 4.0).
-  Changed for the game: cut to a loop, filtered and levelled (see the credits).
